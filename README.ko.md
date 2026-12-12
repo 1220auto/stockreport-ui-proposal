@@ -2,6 +2,11 @@
 
 **한국어** | [日本語](README.md)
 
+> **이 레포의 요점**
+> - **담당**: 4인 팀 웹 서비스에서 UI 문제 분석과 디자인 제안서 작성 (HTML/CSS/JavaScript 목업 포함)
+> - **문제 분석**: 첫 버전 코드(`expanded=True`, 단색 `st.bar_chart()` 등)를 근거로 문제 5가지를 정리하고, 필수 4개·권고 1개로 우선순위를 매김
+> - **제안의 특징**: Streamlit에 그대로 넣을 수 있는 설정값까지 적고, LLM 병렬 처리가 전제인 기능에는 구현 조건을 붙임
+
 금융인공지능실무(2026년 1학기, 4인 팀) 프로젝트 **StockReport**에서 프론트엔드 디자인을 맡아 작성한 **UI 디자인 제안서**를 정리한 레포다.
 
 - 서비스 코드는 팀 레포에 있다: [Jeonghyun-Kang/StockReport](https://github.com/Jeonghyun-Kang/StockReport)
