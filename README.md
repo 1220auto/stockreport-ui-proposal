@@ -11,7 +11,7 @@
 
 - サービスのコードはチームのリポジトリにあります：[Jeonghyun-Kang/StockReport](https://github.com/Jeonghyun-Kang/StockReport)
 - **提案書の原本**はタグ[`proposal-2026-06`](https://github.com/1220auto/stockreport-ui-proposal/tree/proposal-2026-06)に修正せずに残しています。
-- それ以降のコミット（README、画像）はすべて整理作業です。整理は**AI（Claude）と一緒に**行い、コミットの`Co-Authored-By: Claude`の表記がその記録です。提案書原本のコミットにはAIは関与していません。
+- それ以降のコミット（README、画像）はすべて整理作業です。提案書の作成にも整理作業にも**Claude Code**を使っており、整理作業はコミットの`Co-Authored-By: Claude`の表記がその記録です。
 
 ## 概要
 

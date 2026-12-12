@@ -11,7 +11,7 @@
 
 - 서비스 코드는 팀 레포에 있다: [Jeonghyun-Kang/StockReport](https://github.com/Jeonghyun-Kang/StockReport)
 - **제안서 원본**은 태그 [`proposal-2026-06`](https://github.com/1220auto/stockreport-ui-proposal/tree/proposal-2026-06)에 수정 없이 남아 있다.
-- 그 이후의 커밋(README, 이미지)은 모두 정리 작업이다. 정리는 **AI(Claude)와 함께** 진행했고, 커밋의 `Co-Authored-By: Claude` 표시가 그 기록이다. 제안서 원본 커밋에는 AI가 관여하지 않았다.
+- 그 이후의 커밋(README, 이미지)은 모두 정리 작업이다. 제안서 작성과 정리 작업 모두 **Claude Code**를 사용했고, 정리 작업은 커밋의 `Co-Authored-By: Claude` 표시가 그 기록이다.
 
 ## 한눈에 보기
 
