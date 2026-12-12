@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f0f0f0;color:#1A1D2E;font-size:13px}
+.doc{max-width:900px;margin:24px auto;background:#fff;padding:48px 56px;border:1px solid #ddd}
+h1{font-size:20px;font-weight:700;color:#1A1D2E;margin-bottom:4px}
+.meta{font-size:12px;color:#888;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid #1565C0}
+h2{font-size:15px;font-weight:700;color:#1565C0;margin:28px 0 10px;padding-bottom:5px;border-bottom:1px solid #D0DCF0}
+h3{font-size:13px;font-weight:700;color:#1A1D2E;margin:14px 0 6px}
+p{font-size:13px;line-height:1.7;color:#2D3748;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px}
+th{background:#EDF3FB;color:#0C447C;font-weight:600;padding:7px 10px;border:1px solid #C8D9EF;text-align:left}
+td{padding:7px 10px;border:1px solid #E2EAF4;vertical-align:top;line-height:1.5}
+tr:nth-child(even) td{background:#F8FAFF}
+code{font-family:monospace;background:#F0F4FA;padding:2px 6px;border-radius:3px;font-size:11px;color:#1565C0}
+pre{background:#F0F4FA;border:1px solid #D0DCF0;border-radius:6px;padding:12px 16px;font-family:monospace;font-size:11px;margin-bottom:14px;line-height:1.8}
+ol,ul{padding-left:18px;margin-bottom:12px}
+li{line-height:1.8;font-size:13px}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600}
+.b-high{background:#FDECEA;color:#B71C1C}
+.b-mid{background:#EDF3FB;color:#0C447C}
+.b-low{background:#F1EFE8;color:#444}
+.b-must{background:#1565C0;color:#fff}
+.b-rec{background:#EDF3FB;color:#0C447C}
+.swatch-row{display:flex;gap:8px;margin:10px 0 14px}
+.sw{border-radius:6px;padding:10px 14px;font-size:11px;font-weight:600;border:1px solid rgba(0,0,0,.08)}
+
+/* ---- SCREEN WRAPPER ---- */
+.screen-section{margin:16px 0 24px}
+.screen-label{font-size:12px;font-weight:700;color:#1565C0;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.screen-label span{background:#1565C0;color:#fff;padding:2px 8px;border-radius:3px;font-size:11px}
+.mockup-outer{width:100%;overflow:hidden;border:1px solid #C8D9EF;border-radius:8px;background:#fff}
+.mockup-scaler{width:860px;transform-origin:top left}
+
+/* ---- MOCKUP STYLES ---- */
+.m-topbar{background:#1565C0;padding:11px 20px;display:flex;align-items:center}
+.m-topbar .logo{color:#fff;font-size:14px;font-weight:700}
+.m-topbar .sub{color:#90B8E8;font-size:11px;margin-left:auto}
+.m-body{padding:22px 28px}
+.m-stitle{font-size:16px;font-weight:700;color:#1A1D2E;margin-bottom:3px}
+.m-ssub{font-size:11px;color:#6B7A99;margin-bottom:18px}
+.prog{display:flex;gap:4px;margin-bottom:18px}
+.prog div{height:4px;flex:1;border-radius:2px}
+.prog .on{background:#1565C0}
+.prog .off{background:#D0DCF0}
+.m-label{font-size:11px;font-weight:600;color:#4A5568;margin-bottom:5px}
+.m-field{width:100%;padding:7px 10px;border:1.5px solid #CBD5E0;border-radius:6px;font-size:12px;background:#fff;margin-bottom:10px}
+.m-row{display:flex;gap:10px;margin-bottom:10px}
+.m-row .m-field{margin-bottom:0}
+.stock-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #E2E8F0;border-radius:6px;margin-bottom:6px;background:#FAFCFF;font-size:12px}
+.stag{background:#EDF3FB;color:#0C447C;font-size:10px;padding:2px 7px;border-radius:3px;font-weight:600}
+.spct{margin-left:auto;font-weight:700;color:#1565C0;font-size:13px}
+.rc-row{display:flex;gap:8px;margin-bottom:14px}
+.rc{flex:1;padding:8px 10px;border:1.5px solid #CBD5E0;border-radius:7px;text-align:center;font-size:12px}
+.rc.sel{border-color:#1565C0;background:#EDF3FB}
+.rc .rcn{font-weight:700;color:#1A1D2E;margin-bottom:2px}
+.rc.sel .rcn{color:#1565C0}
+.rc .rcd{font-size:10px;color:#6B7A99}
+.hrow{display:flex;gap:6px;margin-bottom:18px}
+.hb{flex:1;padding:7px;border:1.5px solid #CBD5E0;border-radius:6px;font-size:11px;font-weight:500;color:#6B7A99;text-align:center}
+.hb.sel{border-color:#1565C0;background:#EDF3FB;color:#1565C0}
+.m-cta{width:100%;padding:11px;background:#1565C0;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:700;text-align:center}
+.m-infobar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#EDF3FB;border-bottom:1px solid #D0DCF0}
+.m-sname{font-size:15px;font-weight:700;color:#1A1D2E}
+.m-meta{font-size:11px;color:#6B7A99;margin-top:2px}
+.m-metrics{display:flex;gap:8px;padding:14px 20px;border-bottom:1px solid #E8EEF8}
+.m-metric{flex:1;background:#F6F9FF;border-radius:7px;padding:10px 12px;border:1px solid #D0DCF0}
+.m-metric .ml{font-size:10px;color:#6B7A99;margin-bottom:3px}
+.m-metric .mv{font-size:18px;font-weight:700;color:#1A1D2E}
+.mv.pos{color:#1D9E75}.mv.neg{color:#D85A30}
+.m-steps{padding:16px 20px}
+.scard{border:1px solid #E2E8F0;border-radius:7px;margin-bottom:8px;overflow:hidden}
+.scard.hl{border-color:#1565C0}
+.shead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#FAFCFF}
+.shead.hl{background:#EDF3FB}
+.snum{width:22px;height:22px;border-radius:50%;background:#1565C0;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stitle{font-size:12px;font-weight:600;color:#1A1D2E;flex:1}
+.sbadge{font-size:10px;padding:2px 7px;border-radius:3px;margin-left:auto}
+.sbadge.pos{background:#EAF3DE;color:#27500A}
+.sbadge.warn{background:#FAEEDA;color:#633806}
+.sbadge.key{background:#EDF3FB;color:#0C447C;border:1px solid #B5D4F4}
+.sbody{padding:10px 14px;font-size:11px;color:#4A5568;line-height:1.5;border-top:1px solid #E8EEF8}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{padding:2px 8px;border-radius:3px;font-size:10px}
+.t-pos{background:#EAF3DE;color:#27500A}
+.t-neg{background:#FAEEDA;color:#633806}
+.t-neu{background:#EDF3FB;color:#0C447C}
+.bars-wrap{height:60px;display:flex;align-items:flex-end;gap:2px;margin:8px 0 4px}
+.bbar{flex:1;border-radius:2px 2px 0 0;min-height:3px}
+.bchart-meta{display:flex;gap:12px;font-size:10px;color:#6B7A99}
+.bchart-meta b{color:#1A1D2E}
+.goto{width:calc(100% - 0px);padding:10px;background:#1565C0;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;margin-top:14px;text-align:center}
+.ctx-row{display:flex;gap:8px;padding:12px 20px;background:#EDF3FB;border-bottom:1px solid #D0DCF0}
+.ctx-item{flex:1;background:#fff;border-radius:7px;padding:8px 10px;text-align:center;border:1px solid #D0DCF0}
+.ci-l{font-size:10px;color:#6B7A99;margin-bottom:2px}
+.ci-v{font-size:12px;font-weight:700;color:#1565C0}
+.prop-sec{padding:16px 20px;border-bottom:1px solid #E8EEF8}
+.prop-box{background:#EDF3FB;border-left:4px solid #1565C0;border-radius:0 7px 7px 0;padding:12px 14px;font-size:12px;color:#1A1D2E;line-height:1.6}
+.tier-t{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px}
+.tier-t th{background:#F6F9FF;padding:7px 10px;text-align:left;color:#6B7A99;font-weight:600;border:1px solid #E2E8F0}
+.tier-t td{padding:8px 10px;border:1px solid #E2E8F0;color:#4A5568;line-height:1.4}
+.tier-t tr.cur td{background:#EDF3FB;font-weight:700;color:#1A1D2E}
+.tier-t tr.cur td:first-child{border-left:3px solid #1565C0}
+.chart-sec{padding:14px 20px;border-bottom:1px solid #E8EEF8}
+.disc{padding:12px 20px;background:#F8FAFF;font-size:10px;color:#8896B0;line-height:1.6}
+
+.print-btn{display:block;margin:24px auto;padding:10px 32px;background:#1565C0;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer}
+@media print{.print-btn{display:none}.doc{margin:0;border:none;padding:32px 40px}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<h1>UI 디자인 제안서</h1>
+<div class="meta">StockReport &nbsp;|&nbsp; 작성: 강동헌</div>
+
+<!-- ===== 1 ===== -->
+<h2>1. 문제인식</h2>
+<table>
+<thead><tr><th>항목</th><th>현재 상태</th><th>문제</th></tr></thead>
+<tbody>
+<tr><td>경고 배너 위치</td><td>제목 바로 아래 (최상단)</td><td>서비스 경험 전 면책 선노출 → 신뢰 저해</td></tr>
+<tr><td>분석 결과 노출</td><td>전 섹션 expanded=True</td><td>8개 섹션 동시 노출 → 정보 과부하</td></tr>
+<tr><td>주가 반응 차트</td><td>st.bar_chart() 단색</td><td>양/음수 구분 없음, 평균선 없음 → 핵심 차별점 미전달</td></tr>
+<tr><td>행동 제안 맞춤감</td><td>텍스트만 출력</td><td>사용자 상황 카드 없음 → 맞춤화 인식 부재</td></tr>
+<tr><td>사이드바 연동 패널</td><td>항상 노출</td><td>개발자용 디버그 화면이 사용자에게 그대로 노출</td></tr>
+</tbody>
+</table>
+
+<!-- ===== 2 ===== -->
+<h2>2. 개선 목록 (우선순위 순)</h2>
+<ol>
+<li><span class="badge b-must">필수</span> 주가 반응 차트 교체 — st.bar_chart() → Plotly 색상 분리 바차트 + 평균선</li>
+<li><span class="badge b-must">필수</span> 경고 배너 이동 — 페이지 최상단 → 분석 결과 최하단 고정</li>
+<li><span class="badge b-must">필수</span> 분석 결과 기본 접힘 — expanded=True → expanded=False 전체 적용</li>
+<li><span class="badge b-must">필수</span> 행동 제안 상황 카드 추가 — 제안 텍스트 위 종목·비중·성향·기간 4항목 카드 배치</li>
+<li><span class="badge b-rec">권고</span> 사이드바 최소화 — 시연 시 연동 패널 기본 숨김 처리</li>
+</ol>
+
+<!-- ===== 3 ===== -->
+<h2>3. 디자인 스펙</h2>
+
+<h3>3-1. 컬러 (config.toml)</h3>
+<pre>[theme]
+primaryColor             = "#1565C0"
+backgroundColor          = "#FFFFFF"
+secondaryBackgroundColor = "#EDF3FB"
+textColor                = "#1A1D2E"</pre>
+
+<div class="swatch-row">
+<div class="sw" style="background:#1565C0;color:#fff;flex:1">Primary<br><span style="font-weight:400;opacity:.8">#1565C0</span></div>
+<div class="sw" style="background:#FFFFFF;border:1px solid #ddd;color:#1A1D2E;flex:1">Background<br><span style="font-weight:400;color:#888">#FFFFFF</span></div>
+<div class="sw" style="background:#EDF3FB;color:#0C447C;flex:1">Card BG<br><span style="font-weight:400">#EDF3FB</span></div>
+<div class="sw" style="background:#1A1D2E;color:#fff;flex:1">Text<br><span style="font-weight:400;opacity:.8">#1A1D2E</span></div>
+</div>
+
+<h3>3-2. 영향도 배지</h3>
+<table>
+<thead><tr><th>배지</th><th>배경</th><th>텍스트</th><th>미리보기</th></tr></thead>
+<tbody>
+<tr><td>영향 높음</td><td>#FDECEA</td><td>#B71C1C</td><td><span class="badge b-high">영향 높음</span></td></tr>
+<tr><td>영향 보통</td><td>#EDF3FB</td><td>#0C447C</td><td><span class="badge b-mid">영향 보통</span></td></tr>
+<tr><td>참고</td><td>#F1EFE8</td><td>#444441</td><td><span class="badge b-low">참고</span></td></tr>
+</tbody>
+</table>
+
+<h3>3-3. 차트 색상</h3>
+<table>
+<thead><tr><th>항목</th><th>색상</th><th>미리보기</th></tr></thead>
+<tbody>
+<tr><td>양수 수익률 바</td><td>#1D9E75</td><td><span style="display:inline-block;width:32px;height:14px;background:#1D9E75;border-radius:2px"></span></td></tr>
+<tr><td>음수 수익률 바</td><td>#D85A30</td><td><span style="display:inline-block;width:32px;height:14px;background:#D85A30;border-radius:2px"></span></td></tr>
+<tr><td>평균선 (점선)</td><td>#1565C0</td><td><span style="display:inline-block;width:32px;height:0;border-top:2px dashed #1565C0;vertical-align:middle"></span></td></tr>
+</tbody>
+</table>
+
+<!-- ===== 4 ===== -->
+<h2>4. 화면별 변경 요청</h2>
+
+<!-- SCREEN A -->
+<div class="screen-section">
+<div class="screen-label"><span>화면 A</span> 입력 폼 — 포트폴리오 등록</div>
+<ul style="margin-bottom:12px">
+<li>리스크 성향: 라디오 버튼 → 카드형 3지선다 (각 카드에 한 줄 설명 포함)</li>
+<li>등록 종목을 리스트로 누적 표시 (종목명 + KOSPI/KOSDAQ 태그 + 비중%)</li>
+<li>진행 단계 바 상단 표시 (1단계: 종목 등록 / 2단계: 성향 선택)</li>
+</ul>
+<div class="mockup-outer" id="maOuter">
+<div class="mockup-scaler" id="maScale">
+  <div class="m-topbar"><span class="logo">📑 공시 기반 투자 참고 리포트</span><span class="sub">DART · 뉴스 · 주가 반응 · AI 분석</span></div>
+  <div class="m-body">
+    <div class="prog"><div class="on"></div><div class="off"></div></div>
+    <div class="m-stitle">포트폴리오 등록</div>
+    <div class="m-ssub">보유 종목·비중·성향을 입력하면 내 상황에 맞는 분석이 시작됩니다.</div>
+    <div class="m-label">종목 검색</div>
+    <div class="m-row"><input class="m-field" style="flex:3;pointer-events:none" placeholder="종목명 입력 (예: 삼성전자)" readonly><input class="m-field" style="flex:1;text-align:right;pointer-events:none" placeholder="비중 %" readonly></div>
+    <div class="stock-item"><span class="stag">KOSPI</span>삼성전자<span class="spct">30%</span></div>
+    <div class="stock-item"><span class="stag">KOSPI</span>SK하이닉스<span class="spct">20%</span></div>
+    <div class="stock-item"><span class="stag">KOSDAQ</span>카카오<span class="spct">15%</span></div>
+    <div style="width:100%;padding:8px;border:1.5px dashed #CBD5E0;border-radius:6px;font-size:11px;color:#6B7A99;text-align:center;margin-bottom:16px">+ 종목 추가 (최대 5종목)</div>
+    <div class="m-label">투자 성향</div>
+    <div class="rc-row">
+      <div class="rc"><div class="rcn">안정형</div><div class="rcd">손실 최소화 우선</div></div>
+      <div class="rc sel"><div class="rcn">중립형</div><div class="rcd">수익·안정 균형</div></div>
+      <div class="rc"><div class="rcn">공격형</div><div class="rcd">수익 극대화 우선</div></div>
+    </div>
+    <div class="m-label">투자 기간</div>
+    <div class="hrow">
+      <div class="hb">단기 (1개월)</div>
+      <div class="hb sel">중기 (3~6개월)</div>
+      <div class="hb">장기 (1년 이상)</div>
+    </div>
+    <div class="m-cta">분석 시작하기 →</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- SCREEN B -->
+<div class="screen-section">
+<div class="screen-label"><span>화면 B</span> 분석 결과 — 4단계 카드 + 주가 차트</div>
+<ul style="margin-bottom:12px">
+<li>공시 정보 바: 종목명 + 영향도 배지 + 공시 유형 + 날짜 묶음 표시</li>
+<li>지표 4개 (표본 수 / 5거래일 평균 / 최저 / 최고) 분석 결과 상단 고정</li>
+<li>4단계 카드 기본 접힘 (expanded=False), 각 카드 첫 줄 핵심 문장 선노출</li>
+<li>4단계 카드 테두리 파란색 강조 (#1565C0) — 핵심 차별 기능 시각적 구분</li>
+<li>화면 하단 CTA 버튼 고정: "내 보유 비중 기준 행동 제안 보기 →"</li>
+</ul>
+<div class="mockup-outer" id="mbOuter">
+<div class="mockup-scaler" id="mbScale">
+  <div class="m-topbar"><span class="logo">📑 공시 기반 투자 참고 리포트</span><span class="sub">DART · 뉴스 · 주가 반응 · AI 분석</span></div>
+  <div class="m-infobar">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px"><span class="m-sname">삼성전자</span><span class="badge b-high">영향 높음</span></div>
+      <div class="m-meta">분기보고서 · 2025.04.30 09:00 · KOSPI 005930</div>
+    </div>
+  </div>
+  <div class="m-metrics">
+    <div class="m-metric"><div class="ml">표본 수</div><div class="mv">23건</div></div>
+    <div class="m-metric"><div class="ml">5거래일 평균</div><div class="mv pos">+2.3%</div></div>
+    <div class="m-metric"><div class="ml">최저</div><div class="mv neg">-1.0%</div></div>
+    <div class="m-metric"><div class="ml">최고</div><div class="mv pos">+6.0%</div></div>
+  </div>
+  <div class="m-steps">
+    <div class="scard"><div class="shead"><div class="snum">1</div><span class="stitle">핵심 정보 정리</span><span class="sbadge pos">완료</span></div><div class="sbody">매출 79.1조 · 영업이익 6.7조 · HBM 전분기 대비 +18%</div></div>
+    <div class="scard"><div class="shead"><div class="snum">2</div><span class="stitle">의미 해석</span><span class="sbadge warn">주의 포함</span></div><div class="sbody">HBM 성장세 긍정적, 모바일 부문 부진 지속. 하반기 불확실성 잔존.<div class="tags"><span class="tag t-pos">HBM 성장</span><span class="tag t-neg">모바일 부진</span><span class="tag t-neu">전망 불확실</span></div></div></div>
+    <div class="scard"><div class="shead"><div class="snum">3</div><span class="stitle">영향 예측 — 과거 유사 공시 반응</span></div>
+    <div class="sbody">
+      <div class="bars-wrap" id="docBars"></div>
+      <div class="bchart-meta"><span>평균 <b>+2.3%</b></span><span>범위 <b>-1.0%~+6.0%</b></span><span>양수 비율 <b>83%</b></span></div>
+    </div></div>
+    <div class="scard hl"><div class="shead hl"><div class="snum">4</div><span class="stitle">행동 제안</span><span class="sbadge key">내 비중 기준</span></div><div class="sbody" style="background:#F6F9FF;font-size:11px;color:#6B7A99">→ 화면 C에서 확인</div></div>
+    <div class="goto">내 보유 비중 기준 행동 제안 보기 →</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- SCREEN C -->
+<div class="screen-section">
+<div class="screen-label"><span>화면 C</span> 행동 제안 — 3구간 테이블 + 면책 고지</div>
+<ul style="margin-bottom:12px">
+<li>상단 컨텍스트 카드 4개 고정 (종목 / 보유 비중 / 리스크 성향 / 투자 기간)</li>
+<li>행동 제안 텍스트: 파란 왼쪽 테두리 강조 박스 표시</li>
+<li>3구간 비교 테이블, 현재 구간 강조 (배경 #EDF3FB + 왼쪽 테두리 #1565C0)</li>
+<li>유사 공시 차트 재노출 (화면 B와 동일 차트, 맥락 연속성)</li>
+<li>면책 고지 최하단 고정</li>
+</ul>
+<div class="mockup-outer" id="mcOuter">
+<div class="mockup-scaler" id="mcScale">
+  <div class="m-topbar"><span class="logo">📑 공시 기반 투자 참고 리포트</span><span class="sub">DART · 뉴스 · 주가 반응 · AI 분석</span></div>
+  <div class="ctx-row">
+    <div class="ctx-item"><div class="ci-l">종목</div><div class="ci-v">삼성전자</div></div>
+    <div class="ctx-item"><div class="ci-l">보유 비중</div><div class="ci-v">30%</div></div>
+    <div class="ctx-item"><div class="ci-l">리스크 성향</div><div class="ci-v">중립형</div></div>
+    <div class="ctx-item"><div class="ci-l">투자 기간</div><div class="ci-v">중기</div></div>
+  </div>
+  <div class="prop-sec">
+    <div class="m-label" style="margin-bottom:8px">현재 상황 기준 제안</div>
+    <div class="prop-box">현재 보유 비중(30%)에서 리스크 지표가 상승했습니다.<br>HBM 성장은 긍정적이나 모바일 부진 지속으로, <b>비중 일부 축소를 검토할 시점</b>입니다.</div>
+    <table class="tier-t">
+      <thead><tr><th>보유 비중</th><th>대응 방향</th><th>핵심 근거</th></tr></thead>
+      <tbody>
+        <tr><td>10% 미만</td><td>현 포지션 유지</td><td>비중 낮아 리스크 제한적. 추이 관찰 권고</td></tr>
+        <tr><td>10~30%</td><td>부분 관망 또는 유지</td><td>리스크·기회 혼재. 하반기 확인 후 판단</td></tr>
+        <tr class="cur"><td>● 30% 이상 (현재)</td><td>비중 일부 축소 검토</td><td>집중 리스크 상승. 분산 또는 차익 실현 고려</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="chart-sec">
+    <div class="m-label" style="margin-bottom:6px">유사 공시 이후 5거래일 수익률 분포</div>
+    <div class="bars-wrap" id="docBars2" style="height:50px"></div>
+    <div class="bchart-meta" style="margin-top:4px"><span>표본 <b>23건</b></span><span>평균 <b>+2.3%</b></span><span>범위 <b>-1.0%~+6.0%</b></span></div>
+  </div>
+  <div class="disc">📌 본 제안은 투자 참고 정보이며 법적 투자자문이 아닙니다. 매수·매도를 권유하지 않으며, 과거 주가 반응은 미래 수익을 보장하지 않습니다. 최종 투자 판단과 책임은 사용자 본인에게 있습니다.</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== 5 ===== -->
+<h2>5. 추가 기능 스펙</h2>
+
+<h3>기능 1 — 다종목 동시 분석 요약 카드</h3>
+<table>
+<tr><th style="width:120px">목적</th><td>포트폴리오 등록 종목 전체를 한눈에 파악</td></tr>
+<tr><th>화면 구성</th><td>분석 진입 시 등록 종목 전체를 카드 그리드 나열. 각 카드: 종목명 + 영향도 배지 + 핵심 수치 1줄. 카드 클릭 → 해당 종목 화면 B 진입</td></tr>
+<tr><th>구현 조건</th><td>LLM 호출을 종목별 병렬 처리 가능할 때만 적용. 순차 처리 시 로딩 과부하로 시연 역효과 발생</td></tr>
+</table>
+
+<h3>기능 2 — 주가 반응 차트 고도화</h3>
+<table>
+<tr><th style="width:120px">목적</th><td>경쟁 서비스 미구현 핵심 차별점 시각화 강화</td></tr>
+<tr><th>변경 내용</th><td>
+  <code>st.bar_chart()</code> → <code>st.plotly_chart()</code><br>
+  · 양수 바 #1D9E75 / 음수 바 #D85A30<br>
+  · 평균선: 점선, #1565C0, 수치 레이블 표시 (예: "+2.3% 평균")<br>
+  · x축: 공시 날짜 / y축: 수익률(%)<br>
+  · 하단 범례: 양수 / 음수 / 평균선 3종
+</td></tr>
+<tr><th>적용 화면</th><td>화면 B (3단계 카드 내부) + 화면 C (차트 재노출 섹션)</td></tr>
+</table>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨 인쇄 / PDF 저장</button>
+
+<script>
+function drawBars(id){
+  const data=[2.1,-0.8,3.4,1.2,5.6,-0.3,4.1,2.8,0.9,3.7,-0.9,2.3,1.8,4.5,0.4,3.1,-0.5,2.7,6.0,1.5,3.3,-1.0,2.2];
+  const mx=Math.max(...data.map(Math.abs));
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=data.map(v=>{
+    const h=Math.round(Math.abs(v)/mx*90);
+    const c=v>=0?'#1D9E75':'#D85A30';
+    return`<div class="bbar" style="height:${h}%;background:${c}"></div>`;
+  }).join('');
+}
+
+function scaleMockup(outerId, scalerId){
+  const o=document.getElementById(outerId);
+  const s=document.getElementById(scalerId);
+  if(!o||!s)return;
+  const w=o.offsetWidth;
+  const sc=w/860;
+  s.style.transform=`scale(${sc})`;
+  s.style.width='860px';
+  o.style.height=(s.scrollHeight*sc)+'px';
+}
+
+function init(){
+  drawBars('docBars');
+  drawBars('docBars2');
+  scaleMockup('maOuter','maScale');
+  scaleMockup('mbOuter','mbScale');
+  scaleMockup('mcOuter','mcScale');
+}
+
+window.addEventListener('load',init);
+window.addEventListener('resize',init);
+</script>
+</body>
+</html>
