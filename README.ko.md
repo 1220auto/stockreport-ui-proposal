@@ -66,25 +66,9 @@ HTML 파일은 내려받아 브라우저로 열면 목업의 아코디언 카드
 
 > 목업 속 수치(표본 23건, 평균 +2.3%, 매출 79.1조 등)는 화면 구성을 보여주기 위한 **예시값**이며 실제 분석 결과가 아니다.
 
-## 3. 팀 UI 개편과의 비교
+## 3. 팀 UI 개편에 대해
 
-제안서는 팀에 공유했고, 이후 팀원(GitHub ID `wm07070`)이 6/12에 [멀티페이지 UI 개편](https://github.com/Jeonghyun-Kang/StockReport/commit/467bd667326320e728a693b5efe715a1106dbc06)을 커밋했다. 제안서 PDF의 생성 시각은 2026-06-12 12:08(KST), 개편 커밋은 같은 날 21:35다. 다만 개편이 제안서를 어디까지 참고했는지는 기록이 없어서, 아래 표는 **결과만 비교**한다. 개편 후 코드는 팀 레포 최종 커밋 [`bba6fb7`](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py) 기준이다.
-
-| 제안 | 6/5 첫 버전 | 6/12 개편 후 | 비교 |
-|---|---|---|---|
-| ① 차트: 상승·하락 색 구분 + 평균선 | 단색 `st.bar_chart` | HTML/CSS 막대, 상승 빨강 #F0454C / 하락 파랑 #3182F6, 0 기준 점선 ([L253](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L253)) | **같은 방향.** 색 체계(한국 증시식 빨강·파랑)와 평균선 없음은 다름 |
-| ② 경고 배너를 최하단으로 | 상단 배너 + 하단 문구 | 상단 면책 박스 + 하단 문구 ([L221](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L221)) | 반영 안 됨 |
-| ③ 분석 결과 기본 접힘 | expander 전부 펼침 | expander 대신 항상 펼쳐진 카드형 | **다른 방법.** 접지는 않고 카드로 정리 |
-| ④ 상황 카드 (종목·비중·성향·기간) | 텍스트 한 줄 | 리포트 상단 칩 4개: 성향·기간·비중·비중 구간 ([L279](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L279)) | **같은 방향.** 위치(행동 제안 위 → 리포트 맨 위)와 형태(카드 → 칩)는 다름 |
-| ⑤ 사이드바 최소화 | 연동 패널 항상 표시 | 연동 패널 코드 유지 ([L200](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L200)) | 반영 안 됨 |
-| 색: 흰 바탕 + 파랑(#1565C0) | Streamlit 기본 | 흰 바탕 + #3182F6 ("토스 무드" 테마) | **같은 방향.** 색값은 다름 |
-| 화면 분리 (결과 → 행동 제안) | 한 페이지 | 분석 / 리포트 2페이지 ([L455](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L455)) | **부분적으로 같은 방향.** 입력과 결과를 나눔 |
-| 화면 A: 성향 카드형 선택, 진행 바, 다종목 등록 | 라디오 버튼, 기업 1개 | 라디오 버튼, 기업 1개 ([L397](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L397)) | 반영 안 됨 |
-| 화면 C: 비중 3구간 비교표, 현재 구간 강조 | 없음 | 없음 (현재 구간은 칩 문구로만 표시) | 반영 안 됨 |
-
-| 입력 화면 | 리포트 상단 (상황 칩) | 주가 반응 차트 (빨강·파랑) |
-|---|---|---|
-| <img src="docs/images/v2_input.png" width="280"> | <img src="docs/images/v2_report_top.png" width="280"> | <img src="docs/images/v2_chart.png" width="280"> |
+제안서는 팀에 공유했다. 이후 팀의 [UI 개편(6/12)](https://github.com/Jeonghyun-Kang/StockReport/commit/467bd667326320e728a693b5efe715a1106dbc06)에서는 주가 반응 차트의 색 구분, 사용자 상황 표시 등 제안과 같은 방향의 변경이 일부 있었다. 다만 개편이 제안서를 어디까지 참고했는지는 기록이 없다.
 
 ## 4. 제안서의 특징과 한계
 

@@ -66,25 +66,9 @@ HTMLファイルはダウンロードしてブラウザで開くと、モック�
 
 > モックアップ内の数値（サンプル23件、平均+2.3%、売上79.1兆ウォンなど）は画面構成を示すための**例示値**で、実際の分析結果ではありません。
 
-## 3. チームのUI改修との比較
+## 3. チームのUI改修について
 
-提案書はチームに共有し、その後チームメンバー（GitHub ID `wm07070`）が6/12に[マルチページのUI改修](https://github.com/Jeonghyun-Kang/StockReport/commit/467bd667326320e728a693b5efe715a1106dbc06)をコミットしました。提案書PDFの作成時刻は2026-06-12 12:08（KST）、改修のコミットは同日21:35です。ただし、改修が提案書をどこまで参考にしたかの記録はないため、下の表は**結果のみを比較**しています。改修後のコードはチームリポジトリの最終コミット[`bba6fb7`](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py)を基準にしています。
-
-| 提案 | 6/5の初期版 | 6/12の改修後 | 比較 |
-|---|---|---|---|
-| ①グラフ：上昇・下落の色分け＋平均線 | 単色の`st.bar_chart` | HTML／CSSの棒グラフ、上昇は赤#F0454C／下落は青#3182F6、0基準の点線（[L253](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L253)） | **同じ方向。** 配色（韓国株式市場式の赤・青）と平均線がない点は異なる |
-| ②警告バナーを最下部へ | 上部のバナー＋下部の文言 | 上部の免責ボックス＋下部の文言（[L221](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L221)） | 反映されず |
-| ③分析結果を初期状態で折りたたむ | expanderをすべて展開 | expanderの代わりに常に展開されたカード形式 | **別の方法。** 折りたたまずにカードで整理 |
-| ④状況カード（銘柄・比率・性向・期間） | テキスト1行 | レポート上部のチップ4つ：性向・期間・比率・比率区間（[L279](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L279)） | **同じ方向。** 位置（行動提案の上→レポートの最上部）と形（カード→チップ）は異なる |
-| ⑤サイドバーの最小化 | 連携パネルを常に表示 | 連携パネルのコードを維持（[L200](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L200)） | 反映されず |
-| 色：白背景＋青（#1565C0） | Streamlitの初期設定 | 白背景＋#3182F6（「トス風」テーマ） | **同じ方向。** 色の値は異なる |
-| 画面の分離（結果→行動提案） | 1ページ | 分析／レポートの2ページ（[L455](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L455)） | **部分的に同じ方向。** 入力と結果を分けた |
-| 画面A：性向のカード選択、進行バー、複数銘柄の登録 | ラジオボタン、企業1社 | ラジオボタン、企業1社（[L397](https://github.com/Jeonghyun-Kang/StockReport/blob/bba6fb7f86902500d447a57a221e6de68a27d386/app.py#L397)） | 反映されず |
-| 画面C：保有比率3区間の比較表、現在の区間を強調 | なし | なし（現在の区間はチップの文言でのみ表示） | 反映されず |
-
-| 入力画面 | レポート上部（状況チップ） | 株価反応グラフ（赤・青） |
-|---|---|---|
-| <img src="docs/images/v2_input.png" width="280"> | <img src="docs/images/v2_report_top.png" width="280"> | <img src="docs/images/v2_chart.png" width="280"> |
+提案書はチームに共有しました。その後のチームの[UI改修（6/12）](https://github.com/Jeonghyun-Kang/StockReport/commit/467bd667326320e728a693b5efe715a1106dbc06)では、株価反応グラフの色分けや利用者の状況表示など、提案と同じ方向の変更が一部ありました。ただし、改修が提案書をどこまで参考にしたかの記録はありません。
 
 ## 4. 提案書の特徴と限界
 
